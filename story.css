@@ -51,9 +51,6 @@ p{text-wrap:pretty}
 .end .wrap{padding-bottom:48px;display:grid;grid-template-columns:1fr auto;gap:40px;align-items:end;width:min(1240px,100% - 48px)}
 .end p{max-width:31em;font-size:20px;margin-bottom:20px;text-shadow:0 1px 10px rgba(0,0,0,.6)}
 .end .px{width:min(600px,84vw);margin-bottom:28px;filter:drop-shadow(0 2px 18px rgba(0,0,0,.35))}
-.cred{font:400 12px/1.95 Plex,monospace;text-align:right;color:rgba(255,255,255,.86);text-shadow:0 1px 5px #000}
-.cred b{color:#fff;font-weight:400}
-.cred span{opacity:.85}
 #pitch{padding-top:0}
 #pitch video{width:100%;border-radius:16px;background:#000;aspect-ratio:16/9}
 .sr{position:absolute;clip-path:inset(50%)}
@@ -231,7 +228,7 @@ p{text-wrap:pretty}
  .spots button{width:44px;height:44px;margin:-22px}.spots button:before{inset:15px}
  .roll{height:68px}.stop{padding:0 10px 0 20px;min-width:44px}.stop span{display:none}.track button{padding:0 14px;font-size:18px}.track .k{margin-left:22px}
  .hero .bug,.end .bug{display:none}
- .end .wrap{grid-template-columns:minmax(0,1fr);padding-top:110px}.cred{text-align:left}
+ .end .wrap{grid-template-columns:minmax(0,1fr);padding-top:110px}
  .edge{background-size:1120px 63px;height:63px}
 }
 @media(min-width:861px) and (max-width:1240px){
@@ -263,4 +260,4 @@ p{text-wrap:pretty}
 }
 @media(max-width:380px){.mail{grid-template-columns:1fr}.mail a{font-size:17px}.mail button{grid-area:auto;margin-top:10px}.s5 h4{font-size:15px;gap:6px}.s5>div{padding:12px 9px}}
 @media(min-width:381px) and (max-width:480px){.mail{padding:12px 12px 12px 16px;gap:0 8px}.mail a{font-size:16.5px}.mail button{min-width:68px}}
-@media(min-width:861px) and (max-width:1140px){.end .wrap{grid-template-columns:minmax(0,1fr);padding-top:120px}.side{justify-items:start}.cred{text-align:left}}
+@media(min-width:861px) and (max-width:1140px){.end .wrap{grid-template-columns:minmax(0,1fr);padding-top:120px}.side{justify-items:start}}

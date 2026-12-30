@@ -91,6 +91,8 @@ footer{padding:12px 20px 14px;font-size:13.5px;color:#9fa0a6}
 .end{margin-top:22px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
 .i-you,.who .i-you{background:#ffd43b;color:#1c1d21;font-weight:600;font-size:13px;display:grid;place-items:center;font-style:normal}
 .week .i-you,.who .i-you{width:24px;height:24px;border-radius:6px}
+.who button{flex:none}
+@media(max-width:1440px){.who button{padding:4px;font-size:0;gap:0}}
 @media(max-width:1180px){.prof,.paths,.co{grid-template-columns:1fr}.tell{grid-template-columns:minmax(180px,240px) 1fr}.paths button:first-child{grid-row:auto;grid-template-rows:230px auto}header nav button{padding:8px 9px;font-size:14px}.who button{padding:4px;font-size:0;gap:0}}
 @media(max-width:900px){
  body{display:block;padding-bottom:78px}

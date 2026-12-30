@@ -17,6 +17,9 @@ $$("[data-tiny]").forEach((e,n)=>{const g=TINY[e.dataset.tiny],w=18,h=9;e.innerH
 const FIG={grow:["..................4.","............1111..4.","............1551.444",".3..........1551.4.4","333....222..1111.4.4",".3...2.2.2..1661.444","....22222...1661.4.4"],done:["1111.2222.3333.4444.","1..1.2..2.3..3.4..4.","1111.2222.3333.4444.","....................",".5....5....5....5...","5.5..5.5..5.5..5.5..","....................."],seven:["1.....................","1..2..................","1..2..3..4............","1..2..3..4..5.........","1..2..3..4..5..6......","1..2..3..4..5..6..7...",]};
 const FC={1:"#3f7150",2:"#4b93dc",3:"#d8432f",4:"#f3b72b",5:"#8d7bcb",6:"#8fc09a",7:"#33322e"};
 FIG.done=["11111..22222..33333..","1...1..2...2..3...3..","1.4.1..2.4.2..3.4.3..","144.1..244.2..344.3..","1...1..2...2..3...3..","11111..22222..33333.."];
+FIG.stay=["..7....7....7....7....",".777..777..777..777...","..1....1....1....1....",".111..111..111..111...",".1.1..1.1..1.1..1.1..."];
+FIG.earn=["..................44..","............44....44..","............44....44..","......44....44....44..","......44....44....44..","44....44....44....44..","44....44....44....44.."];
+FIG.differ=["...3......2......4.4..","..333....222....4.5.4.",".33333..22222..4.555.4","..3.3....222....4.5.4.","..333.....2......4.4.."];
 $$("[data-fig]").forEach(e=>{const g=FIG[e.dataset.fig],w=22,h=7;e.innerHTML=`<svg viewBox="0 0 ${w} ${h}" shape-rendering="crispEdges" aria-hidden="true">${g.flatMap((r,y)=>[...r].map((c,x)=>c==="."?"":`<rect x="${x}" y="${y+h-g.length}" width="1" height="1" fill="${FC[c]}" style="--d:${(x*.045+(h-y)*.06).toFixed(2)}s"/>`)).join("")}</svg>`});
 {const io=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting&&(e.target.classList.add("in"),io.unobserve(e.target))),{threshold:.4});$$("[data-fig]").forEach(e=>io.observe(e))}
 // the workshop
@@ -97,3 +100,4 @@ let q=0,last=0;function tick(){q=0;const h=innerHeight,sy=scrollY;
   if(calm)t=1;if("land"in o.e.dataset)o.p[o.p.length-1]=post(o.e);const W=o.e.clientWidth,H=o.e.clientHeight,[x,y,d]=at(o.p,t),done=t>=.995&&"land"in o.e.dataset;
   o.b.classList.toggle("sit",done);o.b.style.transform=`translate(${x*W}px,${y*H+(done?0:Math.sin(t*22)*9)}px) rotate(${done?0:d>0?14:-14}deg)`}}
 addEventListener("scroll",()=>{q||(q=requestAnimationFrame(tick))},{passive:true});addEventListener("resize",tick);tick();
+$("[data-copy]").onclick=async e=>{const b=e.currentTarget,a=b.previousElementSibling;try{await navigator.clipboard.writeText(a.textContent);b.textContent="Copied"}catch{getSelection().selectAllChildren(a);b.textContent="Selected"}setTimeout(()=>b.textContent="Copy",2200)};

@@ -27,13 +27,16 @@ gl_FragColor=vec4(o,1.);}`;
  g.bindAttribLocation(p,0,"a");g.linkProgram(p);if(!g.getProgramParameter(p,g.LINK_STATUS))return null;g.useProgram(p);g.bindBuffer(g.ARRAY_BUFFER,g.createBuffer());g.bufferData(g.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),g.STATIC_DRAW);g.enableVertexAttribArray(0);g.vertexAttribPointer(0,2,g.FLOAT,false,0,0);
  [img,at].forEach((im,i)=>{g.activeTexture(g.TEXTURE0+i);g.bindTexture(g.TEXTURE_2D,g.createTexture());g.texImage2D(g.TEXTURE_2D,0,g.RGBA,g.RGBA,g.UNSIGNED_BYTE,im);const f=i?g.NEAREST:g.LINEAR;for(const[k,v]of[[g.TEXTURE_MIN_FILTER,f],[g.TEXTURE_MAG_FILTER,f],[g.TEXTURE_WRAP_S,g.CLAMP_TO_EDGE],[g.TEXTURE_WRAP_T,g.CLAMP_TO_EDGE]])g.texParameteri(g.TEXTURE_2D,k,v)});
  const U=n=>g.getUniformLocation(p,n);g.uniform1i(U("I"),0);g.uniform1i(U("A"),1);g.uniform2f(U("G"),GW,GH);g.uniform2f(U("T"),...AT);return{g,cv,u:{R:U("R"),C:U("C"),s:U("s"),t:U("t"),n:U("n1")}}};
-let o=null,vis=false,rq=0,T=0,was=0,pos=0;
-const prog=()=>{const r=box.getBoundingClientRect();return Math.min(1,Math.max(0,-r.top/(r.height-innerHeight)))};
+let o=null,vis=false,rq=0,T=0,was=0,pos=0,clock=-1;
+// it plays by itself: one founder for 2 seconds, 10 seconds growing, 4 seconds on the whole town, then a quick dive back to one
+const HOLD=2,GROW=10,STAY=4,DIVE=1.6,ALL=HOLD+GROW+STAY+DIVE;
+const at_time=c=>{if(c<HOLD)return .06*c/HOLD;c-=HOLD;if(c<GROW)return .06+.76*c/GROW;c-=GROW;if(c<STAY)return .82;const f=(c-STAY)/DIVE;return .82-.76*(f*f*(3-2*f))};
+const here=()=>{const r=box.getBoundingClientRect();return Math.min(r.bottom,innerHeight)-Math.max(r.top,0)>innerHeight*.45};
 const draw=()=>{const p=pos,W=stage.clientWidth,H=stage.clientHeight,r=Math.min(devicePixelRatio||1,2),end=Math.max(W/GW,H/GH),st=Math.min(W*.98,H*.86),e=Math.min(1,Math.max(0,(p-.07)/.75)),k=e*e*(3-2*e),s=st*Math.pow(end/st,k),j=(1/s-1/end)/(1/st-1/end),cx=GW/2+(AT[0]-GW/2)*j,cy=GH/2+(AT[1]-GH/2)*j;
  if(o){const{g,cv,u}=o,w=Math.round(W*r),h=Math.round(H*r);if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h;g.viewport(0,0,w,h)}g.uniform2f(u.R,w,h);g.uniform2f(u.C,cx,cy+(tall?.12:.06)*H/s*j);g.uniform1f(u.s,s*r);g.uniform1f(u.t,T);g.uniform1f(u.n,Math.min(1,Math.max(0,(p-.06)/.16)));g.drawArrays(g.TRIANGLES,0,3)}
- const n=k>=1?1e6:k<=0?1:Math.min(1e6,Math.exp(k*Math.log(1e6)));num.textContent=(n<100?Math.round(n):n>=1e6?1e6:+n.toPrecision(2)).toLocaleString("en-US");num.nextElementSibling.textContent=Math.round(n)===1?"founder":"founders";
+ const n=k>=1||stage.classList.contains("dive")?1e6:k<=0?1:Math.min(1e6,Math.exp(k*Math.log(1e6)));num.textContent=(n<100?Math.round(n):n>=1e6?1e6:+n.toPrecision(2)).toLocaleString("en-US");num.nextElementSibling.textContent=Math.round(n)===1?"founder":"founders";
  const at=p<.2?0:p<.47?1:p<.72?2:3;caps.forEach((c,i)=>c.classList.toggle("on",i===at))};
-const loop=n=>{rq=0;if(!vis)return;const dt=Math.min(.05,(n-was)/1000);was=n;if(!FX.paused)T+=dt;const q=prog();pos+=(q-pos)*Math.min(1,dt*9);if(Math.abs(q-pos)<.0004)pos=q;draw();rq=requestAnimationFrame(loop)};
+const loop=n=>{rq=0;if(!vis)return;const dt=Math.min(.1,(n-was)/1000);was=n;if(!FX.paused){T+=dt;if(clock<0&&here())clock=0;else if(clock>=0)clock=(clock+dt)%ALL}const c=Math.max(0,clock);pos=at_time(c);stage.classList.toggle("dive",c>ALL-DIVE);draw();rq=requestAnimationFrame(loop)};
 const wake=()=>{if(vis&&!rq){was=performance.now();rq=requestAnimationFrame(loop)}};
-new IntersectionObserver(async e=>{vis=e[0].isIntersecting;if(vis&&!o){img.loading="eager";try{await img.decode();o=gl()}catch{}if(o)stage.classList.add("live")}wake()},{rootMargin:"300px"}).observe(box);
+new IntersectionObserver(async e=>{vis=e[0].isIntersecting;if(!vis)clock=-1;if(vis&&!o){img.loading="eager";try{await img.decode();o=gl()}catch{}if(o)stage.classList.add("live")}wake()},{rootMargin:"300px"}).observe(box);
 })();

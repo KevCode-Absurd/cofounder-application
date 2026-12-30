@@ -26,7 +26,7 @@ setInterval(()=>{const n=performance.now(),dt=last?Math.min(.5,(n-last)/1000):0;
 const area=$("#lens .lp5");area.addEventListener("pointerenter",e=>{if(e.pointerType==="mouse")over=true});area.addEventListener("pointerleave",()=>over=false);area.addEventListener("focusin",()=>over=true);area.addEventListener("focusout",()=>over=false);
 tabs.forEach((t,n)=>{t.onclick=()=>{stop(true);show(n)};t.onkeydown=e=>{const d={ArrowRight:1,ArrowLeft:-1}[e.key],z={Home:0,End:SEE.length-1}[e.key];if(d||z!==undefined){e.preventDefault();stop(true);show(d?i+d:z,true)}}});
 spots.onclick=e=>{const b=e.target.closest("[data-l]");if(b){stop(true);show(+b.dataset.l)}};
-pause.onclick=()=>stop(on);
+pause.onclick=()=>{const v=on;if(!v&&FX.paused)FX.toggle();stop(v)};FX.onPause(stop);
 new IntersectionObserver(e=>seen=e[0].isIntersecting,{threshold:.35}).observe(lz);
 const near=new IntersectionObserver(e=>{if(e[0].isIntersecting){near.disconnect();const go=()=>deep.src=base.currentSrc||base.src;base.loading="eager";base.complete&&base.naturalWidth?go():base.addEventListener("load",go,{once:true})}},{rootMargin:"900px"});near.observe(lz);
 place(true);addEventListener("resize",()=>place(true));document.fonts&&document.fonts.ready.then(()=>place(true));

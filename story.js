@@ -1,7 +1,5 @@
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
 const calm=FX.calm;
-const PITCH=""; // put the video here when it is recorded, for example "a/pitch.mp4"
-if(PITCH){$$("[data-pitch]").forEach(e=>e.hidden=false);$("#pitch video").src=PITCH}
 $$("[data-bug]").forEach(e=>{e.insertAdjacentHTML("beforeend",$("#bug").innerHTML);e.lastElementChild.classList.add("bug")});
 FX.reveal($(".hero"));FX.init();
 $$("[data-motion]").forEach(b=>{if(calm){b.hidden=true;return}b.onclick=FX.toggle;FX.onPause(p=>{b.setAttribute("aria-pressed",p);b.lastElementChild.textContent=p?"Play motion":"Pause motion";document.body.classList.toggle("still",p)})});
@@ -62,7 +60,7 @@ if(calm)roll.classList.add("flat");else{
  belt.addEventListener("click",e=>{if(moved){e.stopPropagation();moved=false}},true);
  showInStrip=i=>{glide=$$(`[data-i="${i}"]`,track).map(b=>centre(b)).sort((a,b)=>Math.abs(a)-Math.abs(b))[0];v=0;hold=performance.now()+7000};
  belt.addEventListener("focusin",e=>{if(e.target.matches(":focus-visible")){belt.scrollLeft=0;glide=0;v=0;x+=centre(e.target,1);hold=performance.now()+7000;track.style.transform=`translate3d(${x}px,0,0)`}});
- $(".stop").onclick=e=>{stop=!stop;const b=e.currentTarget;b.setAttribute("aria-pressed",stop);b.setAttribute("aria-label",(stop?"Move":"Pause")+" the list of companies")};
+ const halt=s=>{stop=s;const b=$(".stop");b.setAttribute("aria-pressed",s);b.setAttribute("aria-label",(s?"Play":"Pause")+" the list of companies")};$(".stop").onclick=()=>{const s=!stop;if(!s&&FX.paused)FX.toggle();halt(s)};FX.onPause(halt);
  document.fonts&&document.fonts.ready.then(put);addEventListener("load",put);put()}
 $(".spots").innerHTML=WORK.map((w,i)=>w.s[2]>1.7?`<button tabindex="-1" aria-hidden="true" data-i="${i}" title="${w.n}" style="left:${w.s[0]*100}%;top:${w.s[1]*100}%"></button>`:"").join("");
 let at_=0,near=false; // the picture stays wide until someone chooses a company

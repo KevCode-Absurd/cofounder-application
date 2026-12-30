@@ -37,7 +37,7 @@ const ch=$("#channel .demo"),shw=i=>{const [,eg,a,b,num,wk]=BUY[i];$("[data-eg]"
 tab($(".pick",ch),BUY.map(b=>b[0]),shw);shw(0);
 
 // 3. Two pages, live visitors
-const PG=[["Online store","What to sell first",["One bouquet","$38","Buy now"],["Flowers every month","$99 for three","Start my plan"],[.031,38,.022,99]],
+const PG=[["Online store","What to sell first",["The bouquet kit","$59","Buy the kit"],["We frame it for you","$180","Send my flowers"],[.031,59,.013,180]],
  ["Software","What to ask for first",["Try it free","No card needed","Sign up"],["See it with your own data","Paste a link, get an answer","Check my site"],[.024,49,.017,49]],
  ["Local service","How people get in touch",["Book online","Pick a time that suits you","Choose a time"],["Speak to us today","Boiler repairs from $90","Call now"],[.024,90,.043,90]]];
 const pg=$("#page .demo"),cv=$("canvas",pg),x=cv.getContext("2d");let P,dots=[],N,S,wins,vis=false,rq=0,last=0,acc=0,done;
@@ -55,13 +55,13 @@ const wake=()=>{if(vis&&!rq&&!calm&&!FX.paused){last=performance.now();rq=reques
 size();addEventListener("resize",size);go(0);FX.onPause(wake);new IntersectionObserver(e=>{vis=e[0].isIntersecting;if(vis){size();if(done===true&&!calm)go(PG.indexOf(P))}wake()},{threshold:.25}).observe(cv);
 
 // 4. Two ways to choose the budget
-const bu=$("#budget .demo"),how=i=>{bu.dataset.by=i?"profit":"cost";$("[data-m1]",bu).textContent=i?"$10":"$80";$("[data-m2]",bu).textContent=i?"$80":"$10";$("[data-say]",bu).textContent=i?"Lobby flowers cost more to sell and leave $62 each time. The budget moves there.":"Single bouquets look cheaper to sell, so they get the budget. Each one loses $4."};
+const bu=$("#budget .demo"),how=i=>{bu.dataset.by=i?"profit":"cost";$("[data-m1]",bu).textContent=i?"$10":"$80";$("[data-m2]",bu).textContent=i?"$80":"$10";$("[data-say]",bu).textContent=i?"Framed bouquets cost more to sell and leave $62 each time. The budget moves there.":"Dried bunches look cheaper to sell, so they get the budget. Each one loses $4."};
 tab($(".pick",bu),["Cost of a sale","What’s left after costs"],how);how(0);
 
 // 6. The reviewer
-const rv=$("#review .demo"),btn=$("[data-ask]",rv);let st=0;const NOTE=[["The photo looks made by AI.","Show a lobby you’ve done."],["There’s no price.","Hotels compare. Say $180 a week."],["Nothing says you’ll turn up.","Promise Monday by 9, or it’s free."]];
+const rv=$("#review .demo"),btn=$("[data-ask]",rv);let st=0;const NOTE=[["The photo looks made by AI.","Show a bouquet you’ve framed."],["There’s no price.","Buyers compare. Say $59."],["What if it goes wrong?","Promise to send another kit."]];
 const SELF=["Strong headline.","Beautiful photo.","Clear button."],notes=()=>$(".notes",rv).innerHTML=(st?NOTE:SELF.map(s=>[s,""])).map((n,i)=>`<li style="--d:${i*(st===1?.35:0)}s"><b>${n[0]}</b> ${n[1]}</li>`).join("");notes();
-btn.onclick=()=>{st=(st+1)%3;rv.dataset.s=st;notes();btn.textContent=["Ask the reviewer","Make the changes","Start again"][st];$("[data-r]",rv).textContent=["The agent that made this page gave it 9 out of 10.","The reviewer gave it 4, and said why.","The reviewer now gives it 8. Sales decide the rest."][st];$(".mk h4",rv).textContent=st>1?"Fresh lobby flowers every Monday by 9":"Elevate your space with stunning blooms"};
+btn.onclick=()=>{st=(st+1)%3;rv.dataset.s=st;notes();btn.textContent=["Ask the reviewer","Make the changes","Start again"][st];$("[data-r]",rv).textContent=["The agent that made this page gave it 9 out of 10.","The reviewer gave it 4, and said why.","The reviewer now gives it 8. Sales decide the rest."][st];$(".mk h4",rv).textContent=st>1?"Keep the bouquet you carried":"Elevate your memories with timeless blooms"};
 
 // the shop behind each tool loads when it is close
 {const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.style.setProperty("--bg",`url(a/${e.target.dataset.bg}.webp)`);io.unobserve(e.target)}}),{rootMargin:"900px"});$$("[data-bg]").forEach(e=>io.observe(e))}

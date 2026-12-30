@@ -23,23 +23,23 @@ const PEOPLE={
   co:{h:"See which ads make money after every cost",p:"Connect your store and your ad account. Real Profit takes off product cost, shipping, fees and refunds, then tells you what is left.",btn:"Connect your store",art:null,tools:["Store connection","Profit engine","Morning brief","Billing"]},
   week:[["Mon","Ask five brand owners how they work out profit","you"],["Tue","Build the profit page from one real store","it"],["Wed","Write to 40 brands with a free profit check","it"],["Thu","Watch two owners use it","you"],["Fri","Fix what confused them and open sign-ups","it"]]},
  elena:{name:"Elena",line:"Florist, 19 years",art:"p-elena",ex:1,
-  say:"I’ve had my flower shop for nineteen years. Weddings are lovely, but every hotel manager I know complains about lobby flowers that are dead by Wednesday.",
-  src:[["photo","Wedding photos"],["file","Shop accounts"],["link","Instagram"]],
-  found:[["You know which flowers last a week in a warm lobby","Hotels will pay for flowers that survive"],["You have eleven hotel managers in your phone","Your first customers already know you"],["Your accounts show quiet Mondays","You have a day for this without closing the shop"],["You’ve trained four assistants","You can hand the visits over later"]],
-  sum:"You know something hotels need, they already trust you, and your Mondays are free.",
-  ranks:[["local","best","Hotels need someone nearby, every week, who knows flowers."],["course","good","You’ve trained four assistants. Couples would pay for a Saturday class."],["d2c","good","Fresh flowers travel badly. Dried ones could work."],["software","hard","You’d spend your days away from flowers."]],
-  ideas:[["Monday Flowers","Fresh lobby flowers every Monday that last until Sunday.","The eleven hotel managers in your phone"],["Table Stems","Small weekly arrangements for restaurant tables.","Two restaurants on your street"],["Winter Green","Plants for offices in the months when weddings stop.","Your three corporate customers"]],
-  co:{h:"Lobby flowers that last all week",p:"We bring them on Monday and take them away on Sunday. If a stem fades early, we replace it the same day.",btn:"Get a quote for my lobby",art:"l-lobby",tools:["Quote form","Monday route","Flower orders","Monthly invoices"]},
-  week:[["Mon","Call three hotel managers you know best","you"],["Tue","Build the quote page with your own photos","it"],["Wed","Price a small, medium and large lobby","it"],["Thu","Set up one free lobby as the example","you"],["Fri","Send photos and prices to the other eight","it"]]},
+  say:"I’ve had my flower shop for nineteen years. Weddings are my favourite, and every bride asks me the same thing. How do I keep my bouquet?",
+  src:[["photo","Wedding photos"],["file","Order book"],["link","Instagram"]],
+  found:[["Every bride asks you how to keep her bouquet","People have wanted this for nineteen years"],["You can dry a flower without losing its colour","It’s hard to learn, and it fits in a box"],["You have 640 brides in your order book","Your first customers already know you"],["You’ve trained four assistants","They can help pack the orders"]],
+  sum:"Brides keep asking you for the same thing, you know how to do it, and 640 of them already trust you.",
+  ranks:[["d2c","best","You can put what you know in a box and post it anywhere."],["course","good","You’ve trained four assistants. Couples would pay for a Saturday class."],["local","good","You already run one. It stops at the edge of town."],["software","hard","You’d spend your days away from flowers."]],
+  ideas:[["Kept Bouquet","A kit that dries and frames your wedding flowers at home.","The 640 brides in your order book"],["First Year","A small framed flower, sent on a first anniversary.","Couples you did flowers for last year"],["Winter Stems","Dried bunches for the home in the months when weddings stop.","Your Instagram followers"]],
+  co:{h:"Keep the bouquet you carried",p:"Dry, press and frame your wedding flowers at home, with a florist to help you at every step.",btn:"Buy the kit, $59",art:"l-kept",tools:["Storefront","Stock and suppliers","Ads from your wedding photos","Returns"]},
+  week:[["Mon","Call five brides whose flowers you remember","you"],["Tue","Find two suppliers and price the kit","it"],["Wed","Build the store with your own photos","it"],["Thu","Make the first ten kits by hand","you"],["Fri","Open the store and write to your brides","it"]]},
  theo:{name:"Theo",line:"Bike mechanic",art:"p-theo",ex:1,
   say:"I fix bikes. Half of them belong to delivery riders now, and one flat tyre costs them the whole evening. I’ve got three notebooks full of the same faults.",
   src:[["photo","Notebook photos"],["chat","Messages"],["link","YouTube"]],
-  found:[["Most of the repairs in your notebooks are the same three faults","One small kit could cover them"],["Riders send you other riders","You can sell the first hundred without ads"],["You make your own tyre levers","You can design a product and test it at your bench"],["You film repairs for your apprentice","Those clips are your first ads"]],
-  sum:"You know what breaks, you can make the fix, and riders already listen to you.",
-  ranks:[["d2c","best","You can make a kit riders need and show it working."],["course","good","Your repair clips could teach new mechanics."],["local","good","You already do this. Your week is full, and it stops when you do."],["news","hard","You’d rather show people than write to them."]],
-  ideas:[["Last Mile Kit","A pocket repair kit for delivery bikes, with the parts that fail most.","Riders who already come to your shop"],["Tough Tube","Puncture-resistant tubes in delivery bike sizes.","The riders with a flat every month"],["Rain Set","Covers for the battery, the phone and cold hands.","Riders who work through winter"]],
-  co:{h:"Fix a flat before the food gets cold",p:"Everything a delivery bike needs at the roadside, in a pouch that fits under the seat.",btn:"Buy the kit, $39",art:"l-kit",tools:["Storefront","Stock and suppliers","Ads from your clips","Returns"]},
-  week:[["Mon","Lay out the parts from your three notebooks","you"],["Tue","Find two suppliers and price the kit","it"],["Wed","Cut your repair clips into three ads","it"],["Thu","Hand ten kits to riders and listen","you"],["Fri","Open the store with what they told you","it"]]}
+  found:[["Most of the repairs in your notebooks are the same three faults","One small bag of parts covers them"],["Riders send you other riders","You can fill your first evenings without ads"],["You make your own tyre levers","You can fix a wheel at the kerb"],["You film repairs for your apprentice","Those clips are your first ads"]],
+  sum:"You know what breaks, you can fix it anywhere, and riders already listen to you.",
+  ranks:[["local","best","Riders need someone close by, at night, who can fix it fast."],["course","good","Your repair clips could teach new mechanics."],["d2c","good","A pocket kit could sell. You’d pay for stock first."],["news","hard","You’d rather show people than write to them."]],
+  ideas:[["Night Bench","Bike repairs from eight to midnight, at the places riders wait.","Riders who already come to your shop"],["Fleet Check","A monthly check for restaurants with their own bikes.","Three restaurants near you"],["Winter Check","Brakes, lights and tyres before the wet months.","Riders who work through winter"]],
+  co:{h:"Fixed before the food gets cold",p:"Tell us where you’re stuck. We bring the parts that fail most and fix your bike at the kerb.",btn:"Book a repair",art:"l-night",tools:["Booking form","Evening route","Parts stock","Monthly plans"]},
+  week:[["Mon","Pack one bag with the parts from your notebooks","you"],["Tue","Build the booking page","it"],["Wed","Cut your repair clips into three ads","it"],["Thu","Spend one evening where riders wait","you"],["Fri","Open bookings with what they told you","it"]]}
 };
 // The visitor’s own path. Plain rules, in the browser. Nothing leaves the page.
 const KNOW={
@@ -108,7 +108,7 @@ function landing(p,model,idea){
  const m=MODELS[model],own=p.co&&p.ranks[0][0]===model&&p.ideas[0][0]===idea[0],c=own?p.co:null;
  const h=c?c.h:idea[1].replace(/\.$/,""),t=c?c.p:m.pg,b=c?c.btn:m.btn,art=c?c.art:m.art;
  const pic=art?`<img src="a/${art}.webp" alt="" loading="lazy">`:profitArt();
- const extra={software:`<div class="lp-row"><span>Works with</span><b>Shopify</b><b>Meta</b><b>Google</b></div>`,store:`<div class="lp-row"><span>What’s inside</span><b>Tyre levers</b><b>Patches</b><b>Pump</b></div>`,service:`<div class="lp-form"><i>Your name</i><i>Postcode</i></div>`}[own?m.lay:"none"]||"";
+ const extra={software:`<div class="lp-row"><span>Works with</span><b>Shopify</b><b>Meta</b><b>Google</b></div>`,store:`<div class="lp-row"><span>What’s inside</span><b>Flower press</b><b>Drying sand</b><b>Oak frame</b></div>`,service:`<div class="lp-form"><i>Your name</i><i>Postcode</i></div>`}[own?m.lay:"none"]||"";
  return `<div class="lp lp-${m.lay}"><div class="lp-bar"><b>${idea[0]}</b><span>${b}</span></div><div class="lp-body"><div class="lp-txt"><h4>${h}</h4><p>${t}</p>${extra}<span class="lp-btn">${b}</span></div><div class="lp-pic">${pic}</div></div></div>`;
 }
 function profitArt(){

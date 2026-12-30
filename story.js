@@ -36,7 +36,8 @@ const WORK=[
  {n:"Peach Bucket",i:"Childproofing",m:1,s:[.602,.565,2.5],p:"Payments",d:"My own brand, on Shopify. I did the product, the ads, the packing and the accounts myself.",u:"Your profit statement covers what goes through payments. I’d help add product costs, delivery and returns, which I had to track down myself."},
  {n:"AI Blocks",i:"AI for online brands",l:"aiblocks.svg",h:22,t:1,m:1,s:[.89,.52,2.1],p:"Agents",d:"I test AI agents by giving their work to judges who don’t know who made it.",u:"Your paper asks for a tough reviewer. I’d help you build it, and keep the scores as the models change."}
 ];
-const shop=$(".loft"),room=$(".room"),card=$(".wcard");
+const shop=$(".loft"),room=$(".room"),deck=$(".deck"),cards=$(".wcards");
+let showInStrip=()=>{};
 // the companies, in a strip that moves by itself and can be pushed, paused and clicked
 const ORDER=[[0,"Worked with"],[1,"Started"]].map(([m,l])=>`<li class="k">${l}</li>`+WORK.map((w,i)=>!!w.m===!!m?`<li><button data-i="${i}" aria-pressed="false" aria-label="${w.n}, ${w.i.toLowerCase()}">${w.l?`<img src="a/${w.l}" alt="" draggable="false" style="height:${w.h}px">`:""}${w.l&&!w.t?"":w.n}</button></li>`:"").join("")).join("");
 const belt=$(".belt"),track=$(".track"),roll=$(".roll");
@@ -55,19 +56,34 @@ if(calm)roll.classList.add("flat");else{
   const dt=Math.max(1,e.timeStamp-drag.t)/1000;v=v*.6+(e.clientX-drag.px)/dt*.4;drag.px=e.clientX;drag.t=e.timeStamp;x=drag.at+d;put()};
  const up=e=>{if(!drag)return;if(e.timeStamp-drag.t>90)v=0;v=Math.max(-2200,Math.min(2200,v));drag=null;belt.classList.remove("drag");if(moved)hold=performance.now()+2500};
  belt.onpointerup=up;belt.onpointercancel=up;
- belt.addEventListener("click",e=>{if(moved){e.stopPropagation();moved=false;return}const b=e.target.closest("[data-i]");if(b){glide=centre(b);v=0;hold=performance.now()+7000}},true);
+ belt.addEventListener("click",e=>{if(moved){e.stopPropagation();moved=false}},true);
+ showInStrip=i=>{glide=$$(`[data-i="${i}"]`,track).map(b=>centre(b)).sort((a,b)=>Math.abs(a)-Math.abs(b))[0];v=0;hold=performance.now()+7000};
  belt.addEventListener("focusin",e=>{if(e.target.matches(":focus-visible")){belt.scrollLeft=0;glide=0;v=0;x+=centre(e.target,1);hold=performance.now()+7000;track.style.transform=`translate3d(${x}px,0,0)`}});
  $(".stop").onclick=e=>{stop=!stop;const b=e.currentTarget;b.setAttribute("aria-pressed",stop);b.setAttribute("aria-label",(stop?"Move":"Pause")+" the list of companies")};
  document.fonts&&document.fonts.ready.then(put);addEventListener("load",put);put()}
 $(".spots").innerHTML=WORK.map((w,i)=>w.s[2]>1.7?`<button tabindex="-1" aria-hidden="true" data-i="${i}" title="${w.n}" style="left:${w.s[0]*100}%;top:${w.s[1]*100}%"></button>`:"").join("");
-let at_=-1;
+let at_=0,near=false; // the picture stays wide until someone chooses a company
 function cam(){const W=shop.clientWidth,small=W<861,H=small?W*.86:shop.clientHeight,k=Math.max(W/1672,H/941),iw=1672*k,ih=941*k;room.style.width=iw+"px";room.style.height=ih+"px";
- const w=WORK[at_],z=w?(small?w.s[2]*.8:w.s[2]*.86):1,cx=small?.5:w&&w.s[0]>.8?.68:.34,cy=small?.46:.5,sx=w?w.s[0]:.5,sy=w?w.s[1]:.55;
+ const w=near?WORK[at_]:null,z=w?(small?w.s[2]*.8:w.s[2]*.86):1,cx=small?.5:w&&w.s[0]>.8?.68:.34,cy=small?.46:.5,sx=w?w.s[0]:.5,sy=w?w.s[1]:.55;
  let x=W*(w?cx:.5)-sx*iw*z,y=H*(w?cy:.55)-sy*ih*z;x=Math.min(0,Math.max(W-iw*z,x));y=Math.min(0,Math.max(H-ih*z,y));room.style.transform=`translate(${x}px,${y}px) scale(${z})`;room.style.setProperty("--z",1/z)}
-function open(i){at_=at_===i?-1:i;const w=WORK[at_];$$("[data-i]",$("#work")).forEach(b=>b.setAttribute("aria-pressed",+b.dataset.i===at_));card.classList.toggle("on",!!w);card.classList.toggle("l",!!w&&w.s[0]>.8);shop.classList.toggle("in",!!w);
- card.innerHTML=w?`<h3>${w.n}</h3><p class="ind">${w.i}</p><p>${w.d}</p><div><img src="a/flower.svg" alt=""><p><b>${w.p}</b>${w.u}</p></div>`:`<p class="pick-one">Everything on this desk is from something I’ve worked on. Choose one, or a company above.</p>`;cam()}
-$("#work").addEventListener("click",e=>{const b=e.target.closest("[data-i]");if(b)open(+b.dataset.i)});
-card.innerHTML='<p class="pick-one">Everything on this desk is from something I’ve worked on. Choose one, or a company above.</p>';cam();addEventListener("resize",cam);
+cards.innerHTML=WORK.map((w,i)=>`<article class="wcard" aria-label="${w.n}, ${i+1} of ${WORK.length}"><h3>${w.n}</h3><p class="ind">${w.i}</p><p>${w.d}</p><div><img src="a/flower.svg" alt=""><p><b>${w.p}</b>${w.u}</p></div></article>`).join("");
+const slot=i=>{const c=cards.children;return c[i].offsetLeft-c[0].offsetLeft};
+function mark(i){at_=i;const w=WORK[i];$$("[data-i]",$("#work")).forEach(b=>b.setAttribute("aria-pressed",+b.dataset.i===i));deck.classList.toggle("l",near&&w.s[0]>.8);shop.classList.toggle("in",near);
+ $(".turn p").textContent=`${i+1} of ${WORK.length}`;$("[data-turn='-1']").disabled=!i;$("[data-turn='1']").disabled=i===WORK.length-1;cam()}
+// aim is the card a tap or an arrow is moving to, so the cards passed on the way do not take over
+let aim=-1,rest=0;
+function open(i){i=Math.max(0,Math.min(WORK.length-1,i));const far=Math.abs(i-at_)>1;near=true;aim=i;mark(i);showInStrip(i);cards.scrollTo({left:slot(i),behavior:calm||far?"instant":"smooth"})}
+const free=()=>{aim=-1};cards.addEventListener("pointerdown",free);cards.addEventListener("wheel",free,{passive:true});
+cards.addEventListener("scroll",()=>{clearTimeout(rest);rest=setTimeout(free,160);if(aim>=0)return;const i=Math.max(0,Math.min(WORK.length-1,Math.round(cards.scrollLeft/slot(1))));if(i!==at_){near=true;mark(i);showInStrip(i)}},{passive:true});
+cards.addEventListener("keydown",e=>{const d={ArrowLeft:-1,ArrowRight:1}[e.key];if(d){e.preventDefault();open(at_+d)}});
+$$("[data-turn]").forEach(b=>b.onclick=()=>open(at_+ +b.dataset.turn));
+// the picture can be swiped too
+let grab=null,swiped=false;
+room.addEventListener("pointerdown",e=>{if(!e.button){grab=[e.clientX,e.clientY];swiped=false}});
+addEventListener("pointerup",e=>{if(!grab)return;const dx=e.clientX-grab[0],dy=e.clientY-grab[1];grab=null;if(Math.abs(dx)>36&&Math.abs(dx)>Math.abs(dy)*1.3){swiped=true;open(at_+(dx<0?1:-1));setTimeout(()=>swiped=false,50)}});
+addEventListener("pointercancel",()=>grab=null);room.addEventListener("dragstart",e=>e.preventDefault());
+$("#work").addEventListener("click",e=>{const b=e.target.closest("[data-i]");if(b&&!swiped)open(+b.dataset.i)});
+mark(0);addEventListener("resize",()=>{cam();aim=at_;cards.scrollTo({left:slot(at_),behavior:"instant"})});
 const bugs=$$("[data-bug]").map(e=>({e,b:$(".bug",e),p:e.dataset.bug.split(" ").map(s=>s.split(",").map(Number))}));
 const top_=$(".top"),paints=$$(".paint");
 function at(p,t){const n=p.length-1,x=Math.min(.9999,Math.max(0,t))*n,i=Math.floor(x),f=x-i,s=f*f*(3-2*f);return[p[i][0]+(p[i+1][0]-p[i][0])*s,p[i][1]+(p[i+1][1]-p[i][1])*s,p[i+1][0]-p[i][0]]}

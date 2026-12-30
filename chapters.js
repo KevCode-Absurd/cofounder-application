@@ -68,5 +68,5 @@ btn.onclick=()=>{st=(st+1)%3;rv.dataset.s=st;notes();btn.textContent=["Ask the r
 // six names that follow you down
 const nav=$(".six"),L=$$("a",nav),A=L.map(a=>$(a.hash));const near=()=>{let k=-1;A.forEach((a,i)=>{if(a.getBoundingClientRect().top<innerHeight*.55)k=i});L.forEach((l,i)=>{const on=i===Math.max(0,k);if(on&&l.getAttribute("aria-current")!=="true"){l.setAttribute("aria-current","true");if(nav.scrollWidth>nav.clientWidth)nav.scrollTo({left:l.offsetLeft-nav.clientWidth/2+l.offsetWidth/2,behavior:calm?"auto":"smooth"})}else if(!on)l.removeAttribute("aria-current")})};
 addEventListener("scroll",near,{passive:true});near();
-$$("[data-co]").forEach(b=>b.onclick=()=>{$("#work").scrollIntoView();if(at_!==+b.dataset.co)open(+b.dataset.co)});
+$$("[data-co]").forEach(b=>b.onclick=()=>{$("#work").scrollIntoView();open(+b.dataset.co)});
 })();

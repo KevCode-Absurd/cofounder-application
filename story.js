@@ -32,17 +32,38 @@ const WORK=[
  {n:"Peach Bucket",i:"Childproofing",m:1,s:[.602,.565,2.5],d:"My own brand. I did the product, the ads, the packing and the accounts myself.",u:"I can help you choose which of those jobs the agents should take off a founder first."},
  {n:"AI Blocks",i:"AI for online brands",l:"aiblocks.svg",h:22,t:1,m:1,s:[.89,.52,2.1],d:"I’m building D2C OS, which looks after orders, ads, stock and costs for online brands.",u:"I’ve met some of the problems your agents will meet. I can help you get past them sooner."}
 ];
-const shop=$(".loft"),room=$(".room"),card=$(".wcard"),tabs=$$(".brands");
-tabs.forEach(t=>t.innerHTML=WORK.map((w,i)=>!!w.m===("mine"in t.dataset)?`<button data-i="${i}" aria-label="${w.n}, ${w.i.toLowerCase()}">${w.l?`<img src="a/${w.l}" alt="" style="height:${w.h}px">`:""}${w.l&&!w.t?"":`<b>${w.n}</b>`}</button>`:"").join(""));
+const shop=$(".loft"),room=$(".room"),card=$(".wcard");
+// the companies, in a strip that moves by itself and can be pushed, paused and clicked
+const ORDER=[[0,"Worked with"],[1,"Started"]].map(([m,l])=>`<li class="k">${l}</li>`+WORK.map((w,i)=>!!w.m===!!m?`<li><button data-i="${i}" aria-pressed="false" aria-label="${w.n}, ${w.i.toLowerCase()}">${w.l?`<img src="a/${w.l}" alt="" draggable="false" style="height:${w.h}px">`:""}${w.l&&!w.t?"":w.n}</button></li>`:"").join("")).join("");
+const belt=$(".belt"),track=$(".track"),roll=$(".roll");
+track.innerHTML=`<ul>${ORDER}</ul>`+(calm?"":`<ul aria-hidden="true">${ORDER}</ul>`.repeat(2));
+if(calm)roll.classList.add("flat");else{
+ $$("ul[aria-hidden] button",track).forEach(b=>b.tabIndex=-1);
+ let x=0,v=0,glide=0,hold=0,over=false,stop=false,seen=false,drag=null,moved=false,was=0,rq=0;
+ const one=()=>track.firstElementChild.offsetWidth,put=()=>{const w=one();x=((x%w)-w)%w;track.style.transform=`translate3d(${x}px,0,0)`};
+ const run=n=>{rq=0;if(!seen)return;const dt=Math.min(.05,(n-was)/1000);was=n;
+  if(!drag){const free=!over&&!stop&&!FX.paused&&n>hold;v+=((free?-34:0)-v)*Math.min(1,dt*3.2);const g=glide*Math.min(1,dt*7);glide-=g;x+=v*dt+g;put()}rq=requestAnimationFrame(run)};
+ new IntersectionObserver(e=>{seen=e[0].isIntersecting;if(seen&&!rq){was=performance.now();rq=requestAnimationFrame(run)}},{rootMargin:"80px"}).observe(belt);
+ const centre=(b,exact)=>{const r=b.getBoundingClientRect(),q=belt.getBoundingClientRect();let d=q.left+q.width/2-r.left-r.width/2;if(exact)d=Math.min(d,-x);return d};
+ belt.onpointerenter=e=>{if(e.pointerType==="mouse")over=true};belt.onpointerleave=()=>over=false;
+ belt.onpointerdown=e=>{if(e.button)return;drag={id:e.pointerId,x:e.clientX,at:x,px:e.clientX,t:e.timeStamp};moved=false;glide=0;v=0};
+ belt.onpointermove=e=>{if(!drag||e.pointerId!==drag.id)return;const d=e.clientX-drag.x;if(!moved&&Math.abs(d)<7)return;if(!moved){moved=true;belt.setPointerCapture(e.pointerId);belt.classList.add("drag")}
+  const dt=Math.max(1,e.timeStamp-drag.t)/1000;v=v*.6+(e.clientX-drag.px)/dt*.4;drag.px=e.clientX;drag.t=e.timeStamp;x=drag.at+d;put()};
+ const up=e=>{if(!drag)return;if(e.timeStamp-drag.t>90)v=0;v=Math.max(-2200,Math.min(2200,v));drag=null;belt.classList.remove("drag");if(moved)hold=performance.now()+2500};
+ belt.onpointerup=up;belt.onpointercancel=up;
+ belt.addEventListener("click",e=>{if(moved){e.stopPropagation();moved=false;return}const b=e.target.closest("[data-i]");if(b){glide=centre(b);v=0;hold=performance.now()+7000}},true);
+ belt.addEventListener("focusin",e=>{if(e.target.matches(":focus-visible")){belt.scrollLeft=0;glide=0;v=0;x+=centre(e.target,1);hold=performance.now()+7000;track.style.transform=`translate3d(${x}px,0,0)`}});
+ $(".stop").onclick=e=>{stop=!stop;const b=e.currentTarget;b.setAttribute("aria-pressed",stop);b.setAttribute("aria-label",(stop?"Move":"Pause")+" the list of companies")};
+ document.fonts&&document.fonts.ready.then(put);addEventListener("load",put);put()}
 $(".spots").innerHTML=WORK.map((w,i)=>w.s[2]>1.7?`<button tabindex="-1" aria-hidden="true" data-i="${i}" title="${w.n}" style="left:${w.s[0]*100}%;top:${w.s[1]*100}%"></button>`:"").join("");
 let at_=-1;
 function cam(){const W=shop.clientWidth,small=W<861,H=small?W*.86:shop.clientHeight,k=Math.max(W/1672,H/941),iw=1672*k,ih=941*k;room.style.width=iw+"px";room.style.height=ih+"px";
  const w=WORK[at_],z=w?(small?w.s[2]*.8:w.s[2]*.86):1,cx=small?.5:w&&w.s[0]>.8?.68:.34,cy=small?.46:.5,sx=w?w.s[0]:.5,sy=w?w.s[1]:.55;
  let x=W*(w?cx:.5)-sx*iw*z,y=H*(w?cy:.55)-sy*ih*z;x=Math.min(0,Math.max(W-iw*z,x));y=Math.min(0,Math.max(H-ih*z,y));room.style.transform=`translate(${x}px,${y}px) scale(${z})`;room.style.setProperty("--z",1/z)}
 function open(i){at_=at_===i?-1:i;const w=WORK[at_];$$("[data-i]",$("#work")).forEach(b=>b.setAttribute("aria-pressed",+b.dataset.i===at_));card.classList.toggle("on",!!w);card.classList.toggle("l",!!w&&w.s[0]>.8);shop.classList.toggle("in",!!w);
- card.innerHTML=w?`<h3>${w.n}</h3><p class="ind">${w.i}</p><p>${w.d}</p><div>${`<img src="a/flower.svg" alt="">`}<p>${w.u}</p></div>`:`<p class="pick-one">Everything on this desk is from something I’ve worked on. Choose one.</p>`;cam()}
+ card.innerHTML=w?`<h3>${w.n}</h3><p class="ind">${w.i}</p><p>${w.d}</p><div>${`<img src="a/flower.svg" alt="">`}<p>${w.u}</p></div>`:`<p class="pick-one">Everything on this desk is from something I’ve worked on. Choose one, or a company above.</p>`;cam()}
 $("#work").addEventListener("click",e=>{const b=e.target.closest("[data-i]");if(b)open(+b.dataset.i)});
-card.innerHTML='<p class="pick-one">Everything on this desk is from something I’ve worked on. Choose one.</p>';cam();addEventListener("resize",cam);
+card.innerHTML='<p class="pick-one">Everything on this desk is from something I’ve worked on. Choose one, or a company above.</p>';cam();addEventListener("resize",cam);
 // one company, seen through each thing I have been
 const LENS=[
  ["founder","As a founder","I can help you understand the people you’re building for",["Decide what Cofounder should ask a new founder, and what to do with the answers","Find the points where founders get stuck, and fix them","Talk to your founders every week and bring back what they say"],"Starting four companies of my own since 2019."],

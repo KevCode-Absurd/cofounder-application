@@ -21,6 +21,7 @@ const PEOPLE={
   ranks:[["software","best","You’ve lived the problem, and you can build the fix."],["agency","good","You’ve done this before. It grows only as fast as your hours."],["d2c","good","You’ve run one. You’d need a product you care about as much as the numbers."],["shop","hard","It ties you to one street, and your skills travel."]],
   ideas:[["Real Profit","Shows online brands which ads still make money after product, shipping and refunds.","The brands you already run ads for"],["Second Order","Finds the buyers most likely to come back, and writes to them.","Online brands you’ve worked with"],["In Stock","Pauses ads for products that are about to sell out.","Owners you met while running Peach Bucket"]],
   co:{h:"See which ads make money after every cost",p:"Connect your store and your ad account. Real Profit takes off product cost, shipping, fees and refunds, then tells you what is left.",btn:"Connect your store",art:null,tools:["Store connection","Profit engine","Morning brief","Billing"]},
+  plan:{buy:["An owner who isn’t sure which ads make money","Decides after checking one real week"],page:"Let them connect their store and see one answer",mail:"Two ads lost money yesterday",fix:"Winning a brand costs $110. Each month leaves $25."},
   week:[["Mon","Ask five brand owners how they work out profit","you"],["Tue","Build the profit page from one real store","it"],["Wed","Write to 40 brands with a free profit check","it"],["Thu","Watch two owners use it","you"],["Fri","Fix what confused them and open sign-ups","it"]]},
  elena:{name:"Elena",line:"Florist, 19 years",art:"p-elena",ex:1,
   say:"I’ve had my flower shop for nineteen years. Weddings are my favourite, and every bride asks me the same thing. How do I keep my bouquet?",
@@ -30,6 +31,7 @@ const PEOPLE={
   ranks:[["d2c","best","You can put what you know in a box and post it anywhere."],["course","good","You’ve trained four assistants. Couples would pay for a Saturday class."],["local","good","You already run one. It stops at the edge of town."],["software","hard","You’d spend your days away from flowers."]],
   ideas:[["Kept Bouquet","A kit that dries and frames your wedding flowers at home.","The 640 brides in your order book"],["First Year","A small framed flower, sent on a first anniversary.","Couples you did flowers for last year"],["Winter Stems","Dried bunches for the home in the months when weddings stop.","Your Instagram followers"]],
   co:{h:"Keep the bouquet you carried",p:"Dry, press and frame your wedding flowers at home, with a florist to help you at every step.",btn:"Buy the kit, $59",art:"l-kept",tools:["Storefront","Stock and suppliers","Ads from your wedding photos","Returns"]},
+  plan:{buy:["A bride, the week after her wedding","Decides in a day, before the flowers fade"],find:"Instagram, with a photo of the finished frame",page:"Show the finished frame first, then the price",mail:"How to keep it fresh until the box arrives",team:["Stock and suppliers","Ads from her wedding photos","Returns","Anniversary orders"]},
   week:[["Mon","Call five brides whose flowers you remember","you"],["Tue","Find two suppliers and price the kit","it"],["Wed","Build the store with your own photos","it"],["Thu","Make the first ten kits by hand","you"],["Fri","Open the store and write to your brides","it"]]},
  theo:{name:"Theo",line:"Bike mechanic",art:"p-theo",ex:1,
   say:"I fix bikes. Half of them belong to delivery riders now, and one flat tyre costs them the whole evening. I’ve got three notebooks full of the same faults.",
@@ -39,6 +41,7 @@ const PEOPLE={
   ranks:[["local","best","Riders need someone close by, at night, who can fix it fast."],["course","good","Your repair clips could teach new mechanics."],["d2c","good","A pocket kit could sell. You’d pay for stock first."],["news","hard","You’d rather show people than write to them."]],
   ideas:[["Night Bench","Bike repairs from eight to midnight, at the places riders wait.","Riders who already come to your shop"],["Fleet Check","A monthly check for restaurants with their own bikes.","Three restaurants near you"],["Winter Check","Brakes, lights and tyres before the wet months.","Riders who work through winter"]],
   co:{h:"Fixed before the food gets cold",p:"Tell us where you’re stuck. We bring the parts that fail most and fix your bike at the kerb.",btn:"Book a repair",art:"l-night",tools:["Booking form","Evening route","Parts stock","Monthly plans"]},
+  plan:{lab:"Repairs in one evening",per:22,cost:70,one:"One repair",many:"# repairs",fix:"The van and the evening cost $70. Each repair leaves $22.",buy:["A rider with a flat and a hot order","Decides in ten seconds"],find:"A card where riders wait for orders",page:"One button and one question, where are you stuck?",mail:"I’m four minutes away",watch:"Repairs in one evening",team:["Bookings","Evening route","Parts stock","Monthly plans"]},
   week:[["Mon","Pack one bag with the parts from your notebooks","you"],["Tue","Build the booking page","it"],["Wed","Cut your repair clips into three ads","it"],["Thu","Spend one evening where riders wait","you"],["Fri","Open bookings with what they told you","it"]]}
 };
 // The visitor’s own path. Plain rules, in the browser. Nothing leaves the page.
@@ -104,11 +107,22 @@ const DIAL=[
  {n:"Build it with me",d:"We work side by side, and you see things before customers do.",cap:25,you:[1,2,4,5,6,7]}
 ];
 const CALLS=["Buy the domain and set up email","Write the landing page","Post on social","Answer customers","Change the price","Sign a supplier or partner","Hire a person","Change what we sell"];
+const PAGE={
+ course:`<div class="lp-row"><span>Next class</span><b>Saturday, 10 to 12</b><b>3 seats left</b></div>`,
+ lead:`<div class="lp-form"><i>What do you need?</i><i>Your town</i></div>`,
+ local:`<div class="lp-row"><span>Next free time near you</span><b>Tomorrow, 9:30</b><b>Or call us now</b></div>`,
+ software:`<div class="lp-form"><i>Paste your own data and see what it finds</i></div>`,
+ d2c:`<div class="lp-row"><span>Good to know</span><b>Price on this page</b><b>Free returns</b></div>`,
+ amazon:`<div class="lp-row"><span>Compared with the others</span><b>Size</b><b>Material</b><b>Delivery day</b></div>`,
+ agency:`<div class="lp-row"><span>One result</span><b>What we changed</b><b>What happened next</b></div>`,
+ shop:`<div class="lp-row"><span>Open today</span><b>9 to 5</b><b>See the menu</b><b>Get directions</b></div>`,
+ news:`<div class="lp-row"><span>Read before you join</span><b>Last Sunday’s issue</b></div>`,
+ market:`<div class="lp-row"><span>Come in as</span><b>Someone who needs help</b><b>Someone who offers it</b></div>`};
 function landing(p,model,idea){
  const m=MODELS[model],own=p.co&&p.ranks[0][0]===model&&p.ideas[0][0]===idea[0],c=own?p.co:null;
  const h=c?c.h:idea[1].replace(/\.$/,""),t=c?c.p:m.pg,b=c?c.btn:m.btn,art=c?c.art:m.art;
  const pic=art?`<img src="a/${art}.webp" alt="" loading="lazy">`:profitArt();
- const extra={software:`<div class="lp-row"><span>Works with</span><b>Shopify</b><b>Meta</b><b>Google</b></div>`,store:`<div class="lp-row"><span>What’s inside</span><b>Flower press</b><b>Drying sand</b><b>Oak frame</b></div>`,service:`<div class="lp-form"><i>Your name</i><i>Postcode</i></div>`}[own?m.lay:"none"]||"";
+ const extra={software:`<div class="lp-row"><span>Works with</span><b>Shopify</b><b>Meta</b><b>Google</b></div>`,store:`<div class="lp-row"><span>What’s inside</span><b>Flower press</b><b>Drying sand</b><b>Oak frame</b></div>`,service:`<div class="lp-form"><i>Your name</i><i>Postcode</i></div>`}[own?m.lay:"none"]||PAGE[model]||"";
  return `<div class="lp lp-${m.lay}"><div class="lp-bar"><b>${idea[0]}</b><span>${b}</span></div><div class="lp-body"><div class="lp-txt"><h4>${h}</h4><p>${t}</p>${extra}<span class="lp-btn">${b}</span></div><div class="lp-pic">${pic}</div></div></div>`;
 }
 function profitArt(){

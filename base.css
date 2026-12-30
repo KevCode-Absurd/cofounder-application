@@ -44,3 +44,9 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .pa .pa-h{border:0;color:#6b6b65}.pa .up{color:#2d6b40}.pa .dn{color:#b23b2a}.pa b{font-weight:600}.pa small{color:#6b6b65;margin-top:6px;font-size:12px}
 @media(max-width:560px){.lp-software .lp-body,.lp-store .lp-body{grid-template-columns:1fr}.lp-store .lp-pic{min-height:200px}.lp h4{font-size:24px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+/* what the money depends on, shared */
+.lv{--off:#dcdcd5;--pay:#8f8f87;--win:#3f7150}.lv-q{font-weight:500;font-size:17px;line-height:1.3}
+.lv-u{display:grid;grid-template-columns:repeat(var(--n),minmax(0,44px));gap:9px 10px;margin:16px 0 12px}.lv-u svg{width:100%;height:auto;fill:var(--off);transition:fill .18s,transform .18s}.lv-u .pay{fill:var(--pay)}.lv-u .yes{fill:var(--win);transform:translateY(-2px)}
+.lv input{display:block;width:100%;height:30px;accent-color:#262626;cursor:pointer;margin:0}
+.lv-r{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 12px;margin-top:8px}.lv-r b{font-weight:400;font-size:46px;line-height:1.05;letter-spacing:-.035em;font-variant-numeric:tabular-nums}.lv.up .lv-r b{color:var(--win)}.lv-r span{font-size:16px}
+.lv-f{font-size:15.5px;line-height:1.42;margin-top:8px;color:var(--lvt,#55554f)}
